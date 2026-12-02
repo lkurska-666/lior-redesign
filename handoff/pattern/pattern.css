@@ -1,0 +1,7 @@
+/* The canvas pattern.js adds as the first child of <body>. Content must sit above it
+   (give the page wrapper position: relative; z-index: 1). */
+.f-pattern { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* pattern.js reads the block colour from this variable (falls back to #686868). */
+:root { --c-line: #686868; /* border/strong → neutral/600 */ }
+body  { background: #171717; /* bg/page → neutral/950 */ }

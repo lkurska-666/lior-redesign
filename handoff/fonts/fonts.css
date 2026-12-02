@@ -1,0 +1,8 @@
+/* JetBrains Mono 2.304 — self-hosted (SIL OFL 1.1, see OFL.txt).
+   Weights used in the Lior design: 400 (Body, Small), 600 (titles, labels, funnel buttons),
+   700 (landing buttons only). */
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("JetBrainsMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("JetBrainsMono-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("JetBrainsMono-Bold.woff2") format("woff2"); }
+
+:root { --font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; }

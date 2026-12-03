@@ -450,3 +450,5 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-source:has(> input:checked) .f-niche-check { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
 .f-source:has(> input:checked) .f-source-ic { color: var(--c-accent); }
 .f-source:has(> input:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+/* source radios = round radio like the store type (ring), not the checkbox tick — matches Figma 'Source tile' */
+.f-source-radios .f-check input:checked { background: none; border: 6px solid var(--c-accent); }

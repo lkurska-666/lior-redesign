@@ -13,7 +13,7 @@
 <script src="icons.js?v=4" charset="utf-8"></script>
 <!-- BYS funnel in the Lior style. Steps and copy = the Instant-Form funnel (../../instant-form-funnel), plus Niche and
      Banners in front (Figma Funnel vNRDM0AN3UrhTXfqh0W88H, pages "🎨 Niche" / "🖼 Banner"). Progress values are placeholders.
-     Shortcuts: ?step=niche | banners | claim | activation | returned | unpaid | unverified | storetype | payment | unique |
+     Shortcuts: ?step=niche | banners | claim | activation | returned | unpaid | unverified | storetype | payment | skip | unique |
      premium | loader | autods | autods-done | live | live-done | domain | domain-account | domain-existing | domain-connect |
      domain-done | ugc | course | end -->
 
@@ -156,6 +156,18 @@
       <div class="f-sheet-actions">
         <button class="f-btn f-btn--primary" id="buy">Buy NOW</button>
         <p class="f-secure t-small"><svg class="ic"><use href="#lock"/></svg>100% Secure &amp; Safe payment</p>
+      </div>
+    </section>
+  </div>
+  <!-- Are you sure? — shown when the merchant continues with the free store (Funnel 5639:157541) -->
+  <div class="f-backdrop" id="skip" hidden>
+    <section class="f-sheet" role="dialog" aria-modal="true" aria-labelledby="skip-title">
+      <button class="f-sheet-close" data-close aria-label="Close"><svg class="ic"><use href="#x"/></svg></button>
+      <h2 class="t-title" id="skip-title">Are You Sure?</h2>
+      <p class="t-body" style="margin-top:12px">Once you skip it, you <strong>won’t be able</strong> to unlock the Professional One Product Store again.</p>
+      <div class="f-sheet-actions">
+        <button class="f-btn f-btn--primary" id="skip-back">Go Back &amp; Get The Offer</button>
+        <button class="f-btn f-btn--link" id="skip-yes">Yes, Skip &amp; I’ll Do All the Work Myself</button>
       </div>
     </section>
   </div>
@@ -416,7 +428,7 @@
   $('sim-back-unpaid').onclick = () => goBack(false);
 
   // ---- Sheets ----
-  const SHEETS = ['unpaid', 'unverified', 'payment'];
+  const SHEETS = ['unpaid', 'unverified', 'payment', 'skip'];
   function sheet(id) { SHEETS.forEach(s => { $(s).hidden = s !== id; }); document.body.style.overflow = id ? 'hidden' : ''; }
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => sheet(null));
   SHEETS.forEach(s => $(s).onclick = e => { if (e.target === $(s)) sheet(null); });
@@ -430,7 +442,10 @@
   const typeRadios = [...document.querySelectorAll('input[name=storetype]')];
   const selectedType = () => typeRadios.find(r => r.checked).value;
   typeRadios.forEach(r => r.onchange = () => { $('type-label').textContent = selectedType() === 'pro' ? 'Continue like the Pro' : 'Continue with free store'; });
-  $('type-go').onclick = () => selectedType() === 'pro' ? sheet('payment') : show('unique');
+  $('type-go').onclick = () => selectedType() === 'pro' ? sheet('payment') : sheet('skip');
+  // Are you sure? → back to the Pro offer, or skip (→ downsell, step added next)
+  $('skip-back').onclick = () => { const pro = typeRadios.find(r => r.value === 'pro'); pro.checked = true; pro.onchange(); sheet(null); };
+  $('skip-yes').onclick = () => { sheet(null); show('unique'); };
   $('buy').onclick = () => { sheet(null); show('premium'); };
 
   // ---- Loader ----
@@ -492,7 +507,7 @@
   $('restart').onclick = () => location.search = '';
 
   // ---- Shortcuts (presentation) ----
-  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','unique','premium','loader','autods','autods-done','live','live-done','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
+  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','skip','unique','premium','loader','autods','autods-done','live','live-done','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
   $('pp').innerHTML = STEPS.map(s => `<option>${s}</option>`).join('');
   $('pp').onchange = () => { location.search = '?step=' + $('pp').value + '&menu=1'; };
   $('pp').parentElement.hidden = !new URLSearchParams(location.search).has('menu');
@@ -503,6 +518,7 @@
     if (s === 'returned') { paid = true; setActivation(true); return show('activation', 'returned'); }
     if (s === 'unpaid' || s === 'unverified') { setActivation(true); show('activation', s); return sheet(s); }
     if (s === 'payment') { show('storetype', 'payment'); return sheet('payment'); }
+    if (s === 'skip') { const f = typeRadios.find(r => r.value === 'free'); f.checked = true; f.onchange(); show('storetype', 'skip'); return sheet('skip'); }
     if (s === 'loader') { show('unique', 'loader'); $('loader').hidden = false; return; }
     if (s === 'autods-done') { setAutods(true); return show('autods', s); }
     if (s === 'autods') { setAutods(false); return show('autods'); }

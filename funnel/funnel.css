@@ -432,13 +432,13 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 /* =================== How did you hear about us? — out of the flow (Olena 2026-12-03) ===================
    Single choice, tile like the niche tile; the picked tile opens its follow-up field. Icons are one colour
    (CSS mask of the SVG in assets/sources/: brand marks from Simple Icons, the rest Lucide line icons). */
-.f-sources { display: grid; gap: 12px; align-items: start; }
+.f-sources { display: grid; gap: 12px; align-items: stretch; }   /* all tiles in a row the same height (Olena 2026-12-03) */
 @media (min-width: 768px) { .f-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 @media (min-width: 1100px) { .f-panel .f-sources { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .f-source { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: 16px; background: var(--c-surface); border: var(--border) solid var(--c-surface-border); cursor: pointer; transition: border-color .2s; }
 .f-source > input { position: absolute; opacity: 0; pointer-events: none; }
 .f-source-head { display: flex; align-items: center; gap: 12px; }
-.f-source-head .f-niche-check { margin-left: auto; }
+.f-source-head .f-radio { margin: 0 0 0 auto; }   /* single choice → radio, not a check (Olena 2026-12-03) */
 .f-source-ic { flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
 .f-source-more { display: none; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .f-source:has(> input:checked) .f-source-more { display: grid; }
@@ -447,8 +447,11 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-source .f-field-row { margin-top: 0; }
 @media (hover: hover) { .f-source:hover { border-color: var(--c-line); } }
 .f-source:has(> input:checked) { border-color: var(--c-accent); }
-.f-source:has(> input:checked) .f-niche-check { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+.f-source:has(> input:checked) .f-radio { border: 6px solid var(--c-accent); }
 .f-source:has(> input:checked) .f-source-ic { color: var(--c-accent); }
 .f-source:has(> input:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 4px; }
 /* source radios = round radio like the store type (ring), not the checkbox tick — matches Figma 'Source tile' */
 .f-source-radios .f-check input:checked { background: none; border: 6px solid var(--c-accent); }
+/* nothing picked: every tile the same height (rows 1fr); once a tile opens, only its row grows */
+.f-sources:not(:has(input[name=source]:checked)) { grid-auto-rows: 1fr; }
+.f-sources:has(input[name=source]:checked) { align-items: start; }   /* the others stay closed at their height (as Figma) */

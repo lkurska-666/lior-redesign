@@ -395,6 +395,8 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
   /* video / course preview: never taller than ~32% of the window, centred */
   .f-panel .f-video { width: fit-content; max-width: 100%; align-self: center; }
   .f-panel .f-video img { width: auto; max-width: 100%; max-height: 32vh; }
+  /* Claim GIF: same box as the discount video — height min(32vh, 422px), centred, ratio kept (Olena 2026-12-03) */
+  .f-panel .f-main > .f-media { width: auto; max-width: 100%; height: min(32vh, 422px); object-fit: contain; margin-left: auto; margin-right: auto; }
 }
 @media (min-width: 1100px) {
   :root { --t-title-size: clamp(22px, 3.2vh, 28px); }

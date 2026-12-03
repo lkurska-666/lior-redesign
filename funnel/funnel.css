@@ -190,6 +190,10 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-price s { color: var(--c-text-2); }
 
 /* ---------- Numbered steps ---------- */
+/* Plain numbered list (native <ol>, "1." markers) — no boxed numbers, tech reasons (Olena 2026-12-03) */
+/* (applies to .f-howto only: AutoDS + Domain; .f-steps keep the boxed numbers) */
+.f-howto { list-style: decimal outside; padding-left: 3ch; display: grid; gap: 12px; }
+.f-howto > li::marker { color: var(--c-text); }
 .f-steps { list-style: none; display: grid; counter-reset: step; }
 .f-steps li { position: relative; display: flex; gap: 16px; padding-bottom: 20px; counter-increment: step; }
 .f-steps li::before { content: counter(step, decimal-leading-zero); flex: none; width: 32px; height: 32px; display: grid; place-items: center;
@@ -262,12 +266,8 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-secure .ic { width: 20px; height: 20px; }
 
 /* How-to list with screenshots (AutoDS, domain connect) */
-.f-howto { list-style: none; display: grid; gap: 24px; counter-reset: step; }
-.f-howto > li { display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; row-gap: 12px; counter-increment: step; }
-.f-howto > li::before { content: counter(step, decimal-leading-zero); width: 32px; height: 32px; display: grid; place-items: center;
-  border: var(--border) solid var(--c-accent); color: var(--c-accent); font: 400 14px/150% var(--font); letter-spacing: 0.04em; } /* Lior/Small Upper */
-.f-howto > li > span { padding-top: 4px; }
-.f-howto > li > img { grid-column: 2; width: 100%; border: var(--border) solid var(--c-divider); }
+.f-howto { gap: 24px; }
+.f-howto > li > img { display: block; margin-top: 12px; width: 100%; border: var(--border) solid var(--c-divider); }
 
 
 /* Domain */

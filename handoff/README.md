@@ -31,4 +31,17 @@ The background is not an image: `pattern.js` draws it on a `<canvas>`.
 How to add it: include `pattern.css`, then load `pattern.js` at the end of `<body>`
 (it creates the canvas itself). Source of truth: `funnel/pattern.js` in this repo — this is a copy.
 
+## Confetti — `confetti/`
+The one-off burst on **"Your Shopify Store Is Live!"**. Pure CSS animation + a small script, no library.
+- 70 pieces, squares 4–12 px, ~35 % are thin strips (3 px × 2× height).
+- Colours: gold/300 `#dcc09c`, gold/200 `#edcfaa`, neutral/50 `#f5f5f5`, neutral/300 `#d1d0cc`, neutral/600 `#686868`.
+- Each piece falls 2–3.6 s, starts within 0.6 s, drifts ±80 px and spins ±450°; the layer removes itself after 4.5 s.
+- `prefers-reduced-motion: reduce` → no confetti.
+- **When it plays:** on entering the "Store is live" step, and on the activation step's return only when the Shopify plan
+  really is active (never on a failed or unverified payment).
+
+How to add it: include `confetti.css`, load `confetti.js`, call `bysConfetti()` once when the step opens.
+`demo.html` shows it (button to replay). Source of truth: `confetti()` in `funnel/index.html` and the
+"Store is live — celebration" block in `funnel/funnel.css` — this is a copy.
+
 Live prototype: `funnel/index.html` (run any static server from the repo root).

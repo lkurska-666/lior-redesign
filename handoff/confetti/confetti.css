@@ -1,0 +1,10 @@
+/* BYS / Lior — "Your Shopify Store Is Live!" confetti.
+   Copy of funnel/funnel.css (section "Store is live — celebration"). */
+.f-confetti { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.f-confetti i { position: absolute; top: -16px; display: block; animation: f-fall var(--d, 2.4s) cubic-bezier(.25,.6,.4,1) var(--delay, 0s) forwards; opacity: 0; }
+@keyframes f-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x, 0), 105vh) rotate(var(--r, 360deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .f-confetti { display: none; } }

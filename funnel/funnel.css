@@ -416,3 +416,15 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-field:focus-within .f-field-row, .f-field.is-focus .f-field-row { border-color: var(--c-accent); }
 .f-field.is-error .f-field-row { border-color: var(--c-error); }
 .f-domain-input .f-field-row { margin-top: 0; }
+
+/* =================== Downsell — Final upgrade before launch (Olena 2026-12-03) =================== */
+.f-expire { color: var(--c-accent); }
+.f-main > .f-expire + .t-title { margin-top: 12px; }
+.f-offer { position: relative; display: grid; gap: 24px; padding: 40px 24px 24px; background: var(--c-surface); border: var(--border) solid var(--c-accent); }
+.f-offer > .f-tag { position: absolute; top: -1px; right: -1px; }   /* right side, as the One Time Offer tag (Olena 2026-12-03) */
+.f-offer-price { display: grid; gap: 8px; }
+.f-offer-price > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.f-offer-price s { color: var(--c-text-2); }
+.f-offer-now { color: var(--c-accent); }
+.f-offer-list { list-style: none; display: grid; gap: 12px; padding-top: 24px; border-top: var(--border) solid var(--c-divider); }
+.f-panel .f-offer { background: var(--c-bg); }

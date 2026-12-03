@@ -7,13 +7,13 @@
 <title>BYS funnel · Lior style</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=20261124o">
+<link rel="stylesheet" href="funnel.css?v=20261203c">
 </head>
 <body>
 <script src="icons.js?v=4" charset="utf-8"></script>
 <!-- BYS funnel in the Lior style. Steps and copy = the Instant-Form funnel (../../instant-form-funnel), plus Niche and
      Banners in front (Figma Funnel vNRDM0AN3UrhTXfqh0W88H, pages "🎨 Niche" / "🖼 Banner"). Progress values are placeholders.
-     Shortcuts: ?step=niche | banners | claim | activation | returned | unpaid | unverified | storetype | payment | skip | unique |
+     Shortcuts: ?step=niche | banners | claim | activation | returned | unpaid | unverified | storetype | payment | skip | downsell | unique |
      premium | loader | autods | autods-done | live | live-done | domain | domain-account | domain-existing | domain-connect |
      domain-done | ugc | course | end -->
 
@@ -170,6 +170,30 @@
         <button class="f-btn f-btn--link" id="skip-yes">Yes, Skip &amp; I’ll Do All the Work Myself</button>
       </div>
     </section>
+  </div>
+</main>
+
+<!-- 5b · Downsell — Final upgrade before launch (Funnel 5639:157897). Shown once, after "Yes, skip" -->
+<main class="f-screen" data-step="downsell" data-progress="55" hidden>
+  <div class="f-main">
+    <p class="f-expire t-eyebrow">🚨 This offer expires when you leave this page</p>
+    <h1 class="t-title">Final Upgrade Before Launch</h1>
+    <div class="f-offer">
+      <span class="f-tag t-label">⏱️ Last chance</span>
+      <dl class="f-offer-price">
+        <div><dt class="t-body muted">Regular price</dt><dd class="t-label"><s>$97</s></dd></div>
+        <div><dt class="t-body">Today’s price</dt><dd class="t-title f-offer-now">Just $47</dd></div>
+      </dl>
+      <ul class="f-offer-list t-body">
+        <li>💰 A proven store structure built to convert</li>
+        <li>🔥 Professional design. No setup mistakes</li>
+        <li>📱 Mobile-ready and fast by default</li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bar">
+    <button class="f-btn f-btn--primary" id="down-yes">Yes! Upgrade my store for $47</button>
+    <button class="f-btn f-btn--link" id="down-no">No thanks, I’ll launch without the Pro Store</button>
   </div>
 </main>
 
@@ -442,10 +466,15 @@
   const typeRadios = [...document.querySelectorAll('input[name=storetype]')];
   const selectedType = () => typeRadios.find(r => r.checked).value;
   typeRadios.forEach(r => r.onchange = () => { $('type-label').textContent = selectedType() === 'pro' ? 'Continue like the Pro' : 'Continue with free store'; });
-  $('type-go').onclick = () => selectedType() === 'pro' ? sheet('payment') : sheet('skip');
+  $('type-go').onclick = () => { if (selectedType() === 'pro') { setPrice(97); sheet('payment'); } else sheet('skip'); };
   // Are you sure? → back to the Pro offer, or skip (→ downsell, step added next)
   $('skip-back').onclick = () => { const pro = typeRadios.find(r => r.value === 'pro'); pro.checked = true; pro.onchange(); sheet(null); };
-  $('skip-yes').onclick = () => { sheet(null); show('unique'); };
+  let downsellSeen = false;   // the downsell fires once (FUNNEL-CORE §5)
+  $('skip-yes').onclick = () => { sheet(null); if (downsellSeen) return show('unique'); downsellSeen = true; show('downsell'); };
+  document.body.append($('payment'));   // the payment sheet opens from the store type and from the downsell
+  const setPrice = p => { document.querySelector('#payment .f-summary-row .muted').textContent = p + '$'; };
+  $('down-yes').onclick = () => { setPrice(47); sheet('payment'); };
+  $('down-no').onclick = () => show('unique');
   $('buy').onclick = () => { sheet(null); show('premium'); };
 
   // ---- Loader ----
@@ -507,7 +536,7 @@
   $('restart').onclick = () => location.search = '';
 
   // ---- Shortcuts (presentation) ----
-  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','skip','unique','premium','loader','autods','autods-done','live','live-done','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
+  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','skip','downsell','unique','premium','loader','autods','autods-done','live','live-done','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
   $('pp').innerHTML = STEPS.map(s => `<option>${s}</option>`).join('');
   $('pp').onchange = () => { location.search = '?step=' + $('pp').value + '&menu=1'; };
   $('pp').parentElement.hidden = !new URLSearchParams(location.search).has('menu');

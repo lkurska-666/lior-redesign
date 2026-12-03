@@ -7,7 +7,7 @@
 <title>BYS funnel · Lior style</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=20261203c">
+<link rel="stylesheet" href="funnel.css?v=20261203f">
 </head>
 <body>
 <script src="icons.js?v=4" charset="utf-8"></script>
@@ -270,6 +270,28 @@
 </main>
 
 <!-- 9 · Secure your free domain (7003:163639 → 7004:164535 → 7004:164993 / 165652 → 7004:166315 → 7004:167068) -->
+<!-- How did you hear about us? (Funnel 5579:109701, open cards 5584:113179) — OUT OF THE FLOW: not shown now (Olena 2026-12-03); only ?step=source -->
+<main class="f-screen" data-step="source" data-progress="80" hidden>
+  <div class="f-main">
+    <h1 class="t-title">How did you hear about us?</h1>
+    <div class="f-sources" role="radiogroup" aria-label="How did you hear about us">
+      <label class="f-source"><input type="radio" name="source" value="ai"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/ai.svg)" aria-hidden="true"></i><span class="t-body">AI Search</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="GPT, Gemini, Claude" aria-label="AI Search: GPT, Gemini, Claude" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="instagram"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/instagram.svg)" aria-hidden="true"></i><span class="t-body">Instagram</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the channel name" aria-label="Instagram: Enter the channel name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="google"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/google.svg)" aria-hidden="true"></i><span class="t-body">Google</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="courses"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/courses.svg)" aria-hidden="true"></i><span class="t-body">Courses</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the course name" aria-label="Courses: Enter the course name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="facebook"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/facebook.svg)" aria-hidden="true"></i><span class="t-body">Facebook</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the FB page name" aria-label="Facebook: Enter the FB page name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="tiktok"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/tiktok.svg)" aria-hidden="true"></i><span class="t-body">TikTok</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the channel name" aria-label="TikTok: Enter the channel name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="youtube"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/youtube.svg)" aria-hidden="true"></i><span class="t-body">YouTube</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-source-radios t-small"><label class="f-check"><input type="radio" name="yt-len" checked>Long videos</label><label class="f-check"><input type="radio" name="yt-len">Short videos</label></span><span class="f-field"><span class="f-field-row"><input placeholder="Enter the channel name" aria-label="YouTube: Enter the channel name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="friends"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/friends.svg)" aria-hidden="true"></i><span class="t-body">Friends &amp; Colleagues</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter their name" aria-label="Friends & Colleagues: Enter their name" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="other"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/other.svg)" aria-hidden="true"></i><span class="t-body">Other</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter your answer" aria-label="Other: Enter your answer" autocomplete="off"></span></span></span></label>
+    </div>
+  </div>
+  <div class="f-bar">
+    <button class="f-btn f-btn--primary" id="source-go" disabled>Save &amp; Continue</button>
+    <button class="f-btn f-btn--link" id="source-skip">Skip for now</button>
+  </div>
+</main>
+
 <main class="f-screen" data-step="domain" data-state="offer" data-progress="90" hidden>
   <div class="f-main">
     <h1 class="t-title">Secure your free domain</h1>
@@ -497,6 +519,9 @@
   $('live-go').onclick = () => handOff('store', () => { setLive(true); show('live', 'live-done'); });
   $('live-password').onclick = () => handOff('password', () => show('live'));
   $('live-done').onclick = () => { setDomain('offer'); show('domain'); };
+  // How did you hear about us? — out of the flow (?step=source only)
+  document.querySelectorAll('input[name=source]').forEach(r => r.onchange = () => { $('source-go').disabled = false; r.closest('.f-source').querySelector('.f-source-more input:not([type=radio])')?.focus(); });
+  $('source-go').onclick = $('source-skip').onclick = () => { setDomain('offer'); show('domain'); };
 
   // ---- UGC ----
   function setUgc(opened) {
@@ -536,7 +561,7 @@
   $('restart').onclick = () => location.search = '';
 
   // ---- Shortcuts (presentation) ----
-  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','skip','downsell','unique','premium','loader','autods','autods-done','live','live-done','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
+  const STEPS = ['niche','banners','claim (out of flow)','activation','returned','unpaid','unverified','storetype','payment','skip','downsell','unique','premium','loader','autods','autods-done','live','live-done','source (out of flow)','domain','domain-account','domain-existing','domain-connect','domain-done','ugc','course','end'];
   $('pp').innerHTML = STEPS.map(s => `<option>${s}</option>`).join('');
   $('pp').onchange = () => { location.search = '?step=' + $('pp').value + '&menu=1'; };
   $('pp').parentElement.hidden = !new URLSearchParams(location.search).has('menu');
@@ -563,7 +588,7 @@
     }
     if (s === 'ugc') setUgc(false);
     if (s === 'claim' || s === 'activation') setActivation(false);
-    show(STEPS.includes(s) || s === 'claim' ? s : 'niche');
+    show(STEPS.includes(s) || s === 'claim' || s === 'source' ? s : 'niche');
   }
   start((new URLSearchParams(location.search).get('step') || 'niche').replace(' (out of flow)', ''));
 </script>

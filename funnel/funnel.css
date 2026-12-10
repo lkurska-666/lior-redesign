@@ -466,3 +466,6 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-price-label { flex-basis: 100%; }
 /* QA AD-8491 F34: as on stage — under the loader only the header shows, not the step card */
 body:has(#loader:not([hidden])) .f-screen { visibility: hidden; }
+/* QA AD-8491 F30/F31: as on stage/prod — the skip link has no underline; the Stripe fields use the system font */
+.f-link-plain, .f-link-plain:hover { text-decoration: none; }
+#payment .f-field, #payment .f-field-label, #payment .f-field input, #payment .f-field select, #payment .f-consent { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; text-transform: none; }

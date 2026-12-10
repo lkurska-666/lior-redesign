@@ -464,3 +464,5 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 @media (max-width: 767.98px) { .f-md-only { display: none; } .f-xs-only { display: inline; } }
 .f-price { flex-wrap: wrap; row-gap: 4px; }
 .f-price-label { flex-basis: 100%; }
+/* QA AD-8491 F34: as on stage — under the loader only the header shows, not the step card */
+body:has(#loader:not([hidden])) .f-screen { visibility: hidden; }

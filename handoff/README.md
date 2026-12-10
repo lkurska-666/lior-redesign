@@ -44,4 +44,10 @@ How to add it: include `confetti.css`, load `confetti.js`, call `bysConfetti()` 
 `demo.html` shows it (button to replay). Source of truth: `confetti()` in `funnel/index.html` and the
 "Store is live — celebration" block in `funnel/funnel.css` — this is a copy.
 
+## Shopify Partners badges — `shopify-partners/`
+For the Register page, left column (under «What you get?»). Exported from Figma (fb-lior-1, «Sign up · Default»), 3×.
+- `shopify-partners@3x.png` — 834×144, show at **278×48**. The «S» on the bag is black, so it stays visible on the
+  white bag (the stage build uses a version where the «S» is lost — QA AD-8491, F5).
+- `shopify-commerce-coach@3x.png` — 144×144, show at **48×48**, 16 px to the right of the logo.
+
 Live prototype: `funnel/index.html` (run any static server from the repo root).

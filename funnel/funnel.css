@@ -457,3 +457,9 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 /* nothing picked: every tile the same height (rows 1fr); once a tile opens, only its row grows */
 .f-sources:not(:has(input[name=source]:checked)) { grid-auto-rows: 1fr; }
 .f-sources:has(input[name=source]:checked) { align-items: start; }   /* the others stay closed at their height (as Figma) */
+
+/* QA AD-8491 (2026-12-10): prod texts — two-paragraph descriptions, Stripe consent line, size-only text bits */
+.f-main > .f-sub + .f-sub, .f-panel .f-main > .f-sub + .f-sub { margin-top: 12px; }
+.f-consent { margin-top: 24px; }
+.f-xs-only { display: none; }
+@media (max-width: 767.98px) { .f-md-only { display: none; } .f-xs-only { display: inline; } }

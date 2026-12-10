@@ -7,7 +7,7 @@
 <title>BYS funnel · Lior style</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=20261203p">
+<link rel="stylesheet" href="funnel.css?v=20261210a">
 </head>
 <body>
 <script src="icons.js?v=4" charset="utf-8"></script>
@@ -20,8 +20,7 @@
 <!-- 1 · Niche (5594:126263) -->
 <main class="f-screen" data-step="niche" data-progress="10">
   <div class="f-main">
-    <h1 class="t-title">Choose Your Niche</h1>
-    <p class="t-body f-sub">Choose a niche you want to start selling in</p>
+    <h1 class="t-title">Pick a niche</h1>
     <div class="f-niches" role="radiogroup" aria-label="Niche" id="niches"></div>
   </div>
   <div class="f-bar"><button class="f-btn f-btn--primary" id="niche-go" disabled>Continue</button></div>
@@ -31,7 +30,8 @@
 <main class="f-screen" data-step="banners" data-progress="20" hidden>
   <div class="f-main">
     <h1 class="t-title">Choose Banners for Your Homepage</h1>
-    <p class="t-body f-sub">We've designed 6 banner options for your homepage. Please select two, and we'll add them to your store's homepage</p>
+    <p class="t-body f-sub">We’ve designed 6 banner options for your homepage.</p>
+    <p class="t-body f-sub">Please select two, and we’ll add them to your store’s homepage</p>
     <div class="f-banners" id="banners"></div>
   </div>
   <div class="f-bar"><button class="f-btn f-btn--primary" id="banners-go" disabled>Continue</button></div>
@@ -61,8 +61,8 @@
 <!-- 4 · Activate Shopify plan = "Grab Discount" (5609:140756) -->
 <main class="f-screen" data-step="activation" data-progress="40" hidden>
   <div class="f-main">
-    <h1 class="t-title">Almost there — activate your Shopify plan to launch.</h1>
-    <p class="t-body f-sub">We've secured you a discount — $1 for 3 months. Confirm your plan on Shopify, then come back to this tab to continue.</p>
+    <h1 class="t-title">Almost there — activate your Shopify plan to launch</h1>
+    <p class="t-body f-sub">We've secured you a discount — $1/month for 3 months. Confirm your plan on Shopify, then come back to this tab to continue.</p>
     <button class="f-video f-video--center" aria-label="Play the video"><img src="assets/activate-animation.png" alt=""><span class="f-video-play"><svg class="ic"><use href="#play"/></svg></span></button>
   </div>
   <div class="f-bar">
@@ -91,7 +91,7 @@
       <p class="t-body" style="margin-top:12px">Let’s make sure you’ve completed the payment process on Shopify.</p>
       <ol class="f-steps t-body" style="margin-top:24px">
         <li><span><button class="f-inline-link" data-open-plan>Access Shopify Plans</button></span></li>
-        <li><span>Confirm the <strong>"BASIC"</strong> Monthly Plan</span></li>
+        <li><span>Confirm the <strong>"BASIC"</strong> Monthly Plan (We’ve selected the cheapest option for you. You can switch it if you prefer).</span></li>
         <li><span>Enter your business address.</span></li>
         <li><span>Choose Credit Card as your Payment Method.</span></li>
         <li><span>Enter your credit card details.</span></li>
@@ -113,27 +113,28 @@
       <label class="f-option"><input type="radio" name="storetype" value="free">
         <span class="f-option-head"><span class="f-radio"></span><span class="t-label">Free beginner store</span></span>
         <ul class="f-feats t-small">
-          <li><svg class="ic yes"><use href="#check"/></svg>Free Shopify theme</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Free Shopify Theme</li>
           <li><svg class="ic yes"><use href="#check"/></svg>2 predesigned banners (not customized)</li>
           <li><svg class="ic yes"><use href="#check"/></svg>10 pre-loaded products</li>
           <li class="muted"><svg class="ic no"><use href="#x"/></svg>No handpicked products</li>
-          <li class="muted"><svg class="ic no"><use href="#x"/></svg>No psychology-driven copy</li>
-          <li class="muted"><svg class="ic no"><use href="#x"/></svg>No optimised product funnel</li>
+          <li class="muted"><svg class="ic no"><use href="#x"/></svg>No Psychology-Driven Copy</li>
+          <li class="muted"><svg class="ic no"><use href="#x"/></svg>No Optimised Product Funnel</li>
         </ul>
       </label>
       <label class="f-option"><input type="radio" name="storetype" value="pro" checked><span class="f-tag t-button">One Time Offer</span>
         <span class="f-option-head"><span class="f-radio"></span><span class="t-label">Professional one product store</span></span>
         <ul class="f-feats t-small">
-          <li><svg class="ic yes"><use href="#check"/></svg>Expert-designed store, ready to launch</li>
-          <li><svg class="ic yes"><use href="#check"/></svg>Handpicked products for your niche</li>
-          <li><svg class="ic yes"><use href="#check"/></svg>Conversion-focused store copy</li>
-          <li><svg class="ic yes"><use href="#check"/></svg>Fast US shipping, no delays</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Expert-Designed Store Ready to Launch</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Proven Copywriting That Sells for You</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Sales Funnel Included No Setup Needed</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Fast US Shipping No Delays</li>
+          <li><svg class="ic yes"><use href="#check"/></svg>Winning Ads Ready to Bring in Traffic</li>
         </ul>
-        <span class="f-price"><s class="t-body">$197</s><span class="t-label">$97 One-time payment</span></span>
+        <span class="f-price"><span class="t-label">Total for one time payment:</span> <s class="t-body">$197</s><span class="t-label">$97</span></span>
       </label>
     </div>
   </div>
-  <div class="f-bar"><button class="f-btn f-btn--primary" id="type-go"><span id="type-label">Continue like the Pro</span> <svg class="ic"><use href="#arrow-right"/></svg></button></div>
+  <div class="f-bar"><button class="f-btn f-btn--primary" id="type-go"><span id="type-label">Continue Like the Pros</span> <svg class="ic"><use href="#arrow-right"/></svg></button></div>
 
   <!-- Payment Details (5636:154652), full screen -->
   <div class="f-backdrop" id="payment" hidden>
@@ -142,17 +143,18 @@
       <h2 class="t-title" id="payment-title">Payment Details</h2>
       <div class="f-summary">
         <img src="assets/pro-store.png" alt="">
-        <p class="f-summary-row t-label"><span>Professional One Product Store</span><span class="muted">97$</span></p>
+        <p class="f-summary-row t-label"><span>Professional One Product Store</span><span class="muted"><span class="f-sum-price">$97</span><span class="f-md-only"> for lifetime</span></span></p>
         <p class="f-summary-text t-small muted">Your store built around a single, high-converting product. Designed for speed, simplicity, and maximum focus.</p>
       </div>
       <form onsubmit="return false">
-        <label class="f-field"><span class="f-field-label t-small">Card number</span><span class="f-field-row"><input inputmode="numeric" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx"></span></label>
+        <label class="f-field"><span class="f-field-label t-small">Card number</span><span class="f-field-row"><input inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234"></span></label>
         <div class="f-field-pair" style="margin-top:24px">
-          <label class="f-field"><span class="f-field-label t-small">Expiration date</span><span class="f-field-row"><input inputmode="numeric" autocomplete="off" placeholder="dd/mm/yy"></span></label>
+          <label class="f-field"><span class="f-field-label t-small">Expiration date</span><span class="f-field-row"><input inputmode="numeric" autocomplete="off" placeholder="MM / YY"></span></label>
           <label class="f-field"><span class="f-field-label t-small">Security code</span><span class="f-field-row"><input inputmode="numeric" autocomplete="off" placeholder="CVC"></span></label>
         </div>
         <label class="f-field" style="margin-top:24px"><span class="f-field-label t-small">Country</span><span class="f-field-row"><select required><option value="" selected disabled>Select country</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option></select><svg class="ic ic--20 muted"><use href="#chevron-down"/></svg></span></label>
       </form>
+      <p class="f-consent t-small muted">By confirming your payment, you allow BYS to charge you for this payment and future payments in accordance with their terms.</p>
       <div class="f-sheet-actions">
         <button class="f-btn f-btn--primary" id="buy">Buy NOW</button>
         <p class="f-secure t-small"><svg class="ic"><use href="#lock"/></svg>100% Secure &amp; Safe payment</p>
@@ -192,8 +194,8 @@
     </div>
   </div>
   <div class="f-bar">
-    <button class="f-btn f-btn--primary" id="down-yes">Yes! Upgrade my store for $47</button>
-    <button class="f-btn f-btn--link" id="down-no">No thanks, I’ll launch without the Pro Store</button>
+    <button class="f-btn f-btn--primary" id="down-yes">👉 Yes! Upgrade my store for $47</button>
+    <button class="f-btn f-btn--link" id="down-no"><span class="f-md-only">No thanks, I’ll launch without the Pro Store</span><span class="f-xs-only">I’ll launch without the Pro Store</span></button>
   </div>
 </main>
 
@@ -248,7 +250,7 @@
   </div>
   <div class="f-bar">
     <button class="f-btn f-btn--primary" id="autods-go">Register to AutoDS <svg class="ic"><use href="#external"/></svg></button>
-    <button class="f-btn f-btn--secondary" id="autods-done" disabled>Complete instructions to continue</button>
+    <button class="f-btn f-btn--secondary" id="autods-done" disabled>Complete the instructions to continue</button>
   </div>
 </main>
 
@@ -275,7 +277,7 @@
   <div class="f-main">
     <h1 class="t-title">How did you hear about us?</h1>
     <div class="f-sources" role="radiogroup" aria-label="How did you hear about us">
-      <label class="f-source"><input type="radio" name="source" value="ai"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/ai.svg)" aria-hidden="true"></i><span class="t-body">AI Search</span><span class="f-radio" aria-hidden="true"></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="GPT, Gemini, Claude" aria-label="AI Search: GPT, Gemini, Claude" autocomplete="off"></span></span></span></label>
+      <label class="f-source"><input type="radio" name="source" value="ai"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/ai.svg)" aria-hidden="true"></i><span class="t-body">AI search (ChatGPT, Gemini, Claude, etc)</span><span class="f-radio" aria-hidden="true"></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="GPT, Gemini, Claude" aria-label="AI Search: GPT, Gemini, Claude" autocomplete="off"></span></span></span></label>
       <label class="f-source"><input type="radio" name="source" value="instagram"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/instagram.svg)" aria-hidden="true"></i><span class="t-body">Instagram</span><span class="f-radio" aria-hidden="true"></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the channel name" aria-label="Instagram: Enter the channel name" autocomplete="off"></span></span></span></label>
       <label class="f-source"><input type="radio" name="source" value="google"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/google.svg)" aria-hidden="true"></i><span class="t-body">Google</span><span class="f-radio" aria-hidden="true"></span></span></label>
       <label class="f-source"><input type="radio" name="source" value="courses"><span class="f-source-head"><i class="f-source-ic" style="--ic:url(assets/sources/courses.svg)" aria-hidden="true"></i><span class="t-body">Courses</span><span class="f-radio" aria-hidden="true"></span></span><span class="f-source-more"><span class="f-field"><span class="f-field-row"><input placeholder="Enter the course name" aria-label="Courses: Enter the course name" autocomplete="off"></span></span></span></label>
@@ -302,7 +304,7 @@
       <li><span class="f-perk-ic"><svg class="ic"><use href="#search"/></svg></span><span><strong class="t-label">Swap scrolls for sales</strong><span class="muted">Stand out with 2x search visibility</span></span></li>
     </ul>
     <ul class="f-terms t-body">
-      <li>🤑&nbsp; FREE for one year, then $5.50/year</li>
+      <li>🤑&nbsp; FREE for one year, then $5.50/month</li>
       <li>🔥&nbsp; No auto charging</li>
       <li>💸&nbsp; No credit card is needed</li>
     </ul>
@@ -361,8 +363,8 @@
 <main class="f-screen" data-step="course" data-progress="100" hidden>
   <div class="f-main">
     <h1 class="t-title">Shopify Dropshipping Course 2026</h1>
-    <p class="t-body f-sub">In this video we are going to cover <strong>EVERYTHING you need</strong> to know to start your shopify dropshipping store.<br>
-      I will be going through step by step how to find winning products, how to qualify winning products, how to set up your Shopify settings, how to add facebook pixels, how to run facebook advertisements, how to create the ad creatives, how to fulfill orders, how to build out your Shopify home page and landing page, plus more!</p>
+    <p class="t-body f-sub">In this video we are going to cover <strong>EVERYTHING you need</strong> to know to start your shopify dropshipping store.</p>
+    <p class="t-body f-sub">I will be going through step by step how to find winning products, how to qualify winning products, how to set up your shopify settings, how to add facebook pixels, how to run facebook advertisements, how to create the ad creatives, how to fulfill orders, how to build out your shopify home page and landing page, plus more!</p>
     <button class="f-video" data-course aria-label="Watch the course on YouTube"><img src="assets/course-video.png" alt="How To Start Dropshipping On Shopify — video preview"></button>
   </div>
   <div class="f-bar"><button class="f-btn f-btn--primary" data-course>Take Your Course <svg class="ic"><use href="#external"/></svg></button></div>
@@ -422,7 +424,7 @@
   }
 
   // ---- Niche ----
-  const NICHES = [['fashion','n-fashion','Fashion & Apparel'],['pets','n-pets','Pets'],['electronics','n-electronics','Electronics & Gadgets'],['home','n-home','Home & Garden'],['sport','n-sport','Sport'],['unsure','n-unsure','I’m not sure']];
+  const NICHES = [['fashion','n-fashion','Fashion & Apparel'],['pets','n-pets','Pets'],['electronics','n-electronics','Electronics & Gadgets'],['home','n-home','Home & Garden'],['sport','n-sport','Sport & Fitness'],['unsure','n-unsure','I’m not sure']];
   $('niches').innerHTML = NICHES.map(([v, ic, l]) => `<label class="f-niche"><input type="radio" name="niche" value="${v}"><svg class="ic ic--32"><use href="#${ic}"/></svg><span class="t-body">${l}</span><span class="f-niche-check"><svg class="ic"><use href="#check"/></svg></span></label>`).join('');
   const niche = () => document.querySelector('input[name=niche]:checked')?.value;
   document.querySelectorAll('input[name=niche]').forEach(r => r.onchange = () => { $('niche-go').disabled = false; });
@@ -487,14 +489,14 @@
   // ---- Store type ----
   const typeRadios = [...document.querySelectorAll('input[name=storetype]')];
   const selectedType = () => typeRadios.find(r => r.checked).value;
-  typeRadios.forEach(r => r.onchange = () => { $('type-label').textContent = selectedType() === 'pro' ? 'Continue like the Pro' : 'Continue with free store'; });
+  typeRadios.forEach(r => r.onchange = () => { $('type-label').textContent = selectedType() === 'pro' ? 'Continue Like the Pros' : 'Continue With the Basic Store'; });
   $('type-go').onclick = () => { if (selectedType() === 'pro') { setPrice(97); sheet('payment'); } else sheet('skip'); };
   // Are you sure? → back to the Pro offer, or skip (→ downsell, step added next)
   $('skip-back').onclick = () => { const pro = typeRadios.find(r => r.value === 'pro'); pro.checked = true; pro.onchange(); sheet(null); };
   let downsellSeen = false;   // the downsell fires once (FUNNEL-CORE §5)
   $('skip-yes').onclick = () => { sheet(null); if (downsellSeen) return show('unique'); downsellSeen = true; show('downsell'); };
   document.body.append($('payment'));   // the payment sheet opens from the store type and from the downsell
-  const setPrice = p => { document.querySelector('#payment .f-summary-row .muted').textContent = p + '$'; };
+  const setPrice = p => { document.querySelector('#payment .f-sum-price').textContent = '$' + p; };
   $('down-yes').onclick = () => { setPrice(47); sheet('payment'); };
   $('down-no').onclick = () => show('unique');
   $('buy').onclick = () => { sheet(null); show('premium'); };
@@ -508,7 +510,7 @@
   // ---- Soft gates: the second button unlocks after the hand-off and becomes the one primary ----
   function gate(go, done, opened) {
     $(done).disabled = !opened;
-    $(done).textContent = opened ? 'Done' : (done === 'live-done' ? 'Complete the instructions to continue' : 'Complete instructions to continue');
+    $(done).textContent = opened ? 'Done' : (done === 'live-done' ? 'Complete the instructions to continue' : 'Complete the instructions to continue');
     $(done).className = 'f-btn ' + (opened ? 'f-btn--primary' : 'f-btn--secondary');
     $(go).className = 'f-btn ' + (opened ? 'f-btn--outline' : 'f-btn--primary');
   }

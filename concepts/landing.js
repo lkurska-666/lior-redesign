@@ -4,7 +4,7 @@
   const register = 'https://app.buildyourstore.ai/register/';
   const origin = 'https://www.buildyourstore.ai';
   const paths = {
-    'Shopify Website Builder': '/',
+    'Shopify Website Builder': '/shopify-website-builder/',
     'Winning Dropshipping Products': '/features/winning-dropshipping-products/',
     'High-Converting Pages': '/features/high-converting-product-pages/',
     'Free Domain': '/features/free-domain/',
@@ -22,19 +22,20 @@
     'How does Shopify work?': '/blog/how-does-shopify-work/',
     'Shopify Theme Detector': '/shopify-theme-detector/',
     'Shopify Business Name Generator': '/shopify-business-name-generator/',
+    'How to?': '#how-to', 'Overview': '#overview', 'Testimonials': '#testimonials',
     'Blog': '/blog/', 'Glossary': '/glossary/', 'Success Stories': '/success-stories/',
     'Partners': '/partners/', 'Dropship with AutoDS': 'https://www.autods.com/',
     'AI Ad Generator': 'https://www.createugc.ai/', 'FAQ': '/faq/',
     'Privacy policy': '/privacy-policy/', 'Terms of service': '/terms/',
     'support@buildyourstore.ai': 'mailto:support@buildyourstore.ai'
   };
-  const href = text => /^(https:|mailto:)/.test(paths[text]) ? paths[text] : origin + paths[text];
+  const href = text => /^(https:|mailto:|#)/.test(paths[text]) ? paths[text] : origin + paths[text];
   const arrow = ARROW;
   const img = (name, alt = '', cls = '', eager = false) => `<img src="assets/${name}" alt="${alt}" class="${cls}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
   const cta = (className = '') => `<div class="cta-block ${className}"><a class="button primary" href="${register}">${L.cta}${arrow}</a><p class="cta-note">${L.ctaNote}</p></div>`;
-  const groups = [L.footer.cols[0][1], L.footer.cols[1][1], ['Shopify Theme Detector', 'Shopify Business Name Generator', 'Blog']];
+  const groups = [['How to?', 'Overview', 'Testimonials', 'FAQ', 'Shopify Website Builder'], L.footer.cols[1][1], ['Shopify Theme Detector', 'Shopify Business Name Generator']];
   const menus = L.nav.map((name, i) => `<details class="nav-group"><summary>${name}${CHEV}</summary><div class="dropdown">${groups[i].map(text => `<a href="${href(text)}">${text}</a>`).join('')}</div></details>`).join('');
-  const header = `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="${origin}/" aria-label="Build Your Store home">${img('bys-logo-white.svg', 'Build Your Store', '', true)}</a><nav class="desktop-nav" aria-label="Main navigation">${menus}<a href="${href('Glossary')}">Glossary</a></nav><div class="header-actions"><a class="login" href="https://app.buildyourstore.ai/login/">${L.login}</a><a class="button primary" href="${register}">${L.cta}${arrow}</a></div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button></div><nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>${menus}<a href="${href('Glossary')}">Glossary</a><a href="https://app.buildyourstore.ai/login/">${L.login}</a><a href="${register}" class="button primary">${L.cta}${arrow}</a></nav></header>`;
+  const header = `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="${origin}/" aria-label="Build Your Store home">${img('bys-logo-white.svg', 'Build Your Store', '', true)}</a><nav class="desktop-nav" aria-label="Main navigation">${menus}<a href="${href('Blog')}">Blog</a></nav><div class="header-actions"><a class="login" href="https://app.buildyourstore.ai/login/">${L.login}</a><a class="button primary" href="${register}">${L.cta}${arrow}</a></div><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span></button></div><nav id="mobile-navigation" class="mobile-navigation" aria-label="Mobile navigation" hidden>${menus}<a href="${href('Blog')}">Blog</a><a href="https://app.buildyourstore.ai/login/">${L.login}</a><a href="${register}" class="button primary">${L.cta}${arrow}</a></nav></header>`;
   const heroPost = document.body.dataset.concept === 'a'
     ? L.hero.post.replace(/(\S+)$/, '<span class="headline-ending">$1<span class="hero-cursor" aria-hidden="true"></span></span>')
     : L.hero.post;
@@ -123,7 +124,7 @@
   const createdRows = `<section class="created section wrap"><div class="section-heading heading-with-controls"><div><p class="eyebrow">${L.created.sub}</p><h2>${L.created.title}</h2></div>${sliderButtons('stores', 'store')}</div><div class="slider stores-slider" id="stores" tabindex="0" aria-label="Store examples">${L.created.stores.map((s, i) => `<article class="store-example">${img(s.img.replace('assets/', ''), `${s.n} store`)}<div class="store-meta"><h3>${s.n}</h3><span>👍 ${s.r}</span></div><a class="button outline" href="${register}?niche=${niches[i]}">${L.created.use}${arrow}</a></article>`).join('')}</div>${document.body.dataset.featureLayout === 'editorial' ? '' : cta('centered')}</section>`;
   const likeIcon = '<svg class="rating-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 5-7a2 2 0 0 1 2 2v5h5a2 2 0 0 1 2 2l-1.3 7a2 2 0 0 1-2 2H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
   const themeGallery = `<section class="created section theme-gallery" id="created-with-us" aria-labelledby="created-title">
-    <div class="section-heading wrap theme-gallery-heading"><div><p class="eyebrow">${L.created.sub}</p><h2 id="created-title">${L.created.title}</h2></div><a class="button primary" href="${register}">Build my store${arrow}</a></div>
+    <div class="section-heading wrap theme-gallery-heading"><div><p class="eyebrow">${L.created.sub}</p><h2 id="created-title">${L.created.title}</h2></div><a class="button primary" href="${register}">${L.cta}${arrow}</a></div>
     <div class="theme-viewport" id="stores" tabindex="0" aria-label="Store examples"><div class="theme-track">${L.created.stores.map((s, i) => `<article class="store-example" data-theme="${i}">
       <div class="store-preview">${img(s.img.replace('assets/', ''), `${s.n} store`)}</div>
       <div class="store-meta"><h3>${s.n}</h3><span class="store-rating">${likeIcon}<span>${s.r}</span></span></div>

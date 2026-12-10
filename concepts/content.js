@@ -1,7 +1,7 @@
 // Content of the landing. Hero + header: Figma BfdPwlksaf5KbStFc4MN39 node 7607:2842.
 // Everything else: live https://www.buildyourstore.ai/ (copied 2026-11-18). No new copy.
 window.LP = {
-  nav: ["Features", "Solutions", "Tools"], navPlain: ["Glossary"], login: "Login",
+  nav: ["Why BYS?", "Solutions", "Tools"], navPlain: ["Blog"], login: "Login", // header menu = live prod (QA AD-8491, 2026-12-10)
   cta: "Build my FREE store", ctaNote: "Free from us. Shopify plan: $1/month for 3 months.", // replaces live "No credit card. Yours forever." — Olena 2026-11-18; price to confirm with manager
   hero: {
     eyebrow: "LIOR POZIN Invites you to", // Figma 7607:2018

@@ -7,7 +7,7 @@
 <title>BYS funnel · Lior style</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=20261210b">
+<link rel="stylesheet" href="funnel.css?v=20261210c">
 </head>
 <body>
 <script src="icons.js?v=4" charset="utf-8"></script>
@@ -178,14 +178,14 @@
 <!-- 5b · Downsell — Final upgrade before launch (Funnel 5639:157897). Shown once, after "Yes, skip" -->
 <main class="f-screen" data-step="downsell" data-progress="55" hidden>
   <div class="f-main">
-    <p class="f-expire t-eyebrow">🚨 This offer expires when you leave this page</p>
     <h1 class="t-title">Final Upgrade Before Launch</h1>
+    <p class="f-expire t-eyebrow">🚨 This offer expires when you leave this page</p>
     <div class="f-offer">
       <span class="f-tag t-label">⏱️ Last chance</span>
-      <dl class="f-offer-price">
-        <div><dt class="t-body muted">Regular price</dt><dd class="t-label"><s>$97</s></dd></div>
-        <div><dt class="t-body">Today’s price</dt><dd class="t-title f-offer-now">Just $47</dd></div>
-      </dl>
+      <div class="f-offer-price t-label">
+        <p>Regular Price: <s>$97</s></p>
+        <p>Today’s Price: Just $47</p>
+      </div>
       <ul class="f-offer-list t-body">
         <li>💰 A proven store structure built to convert</li>
         <li>🔥 Professional design. No setup mistakes</li>
@@ -194,7 +194,7 @@
     </div>
   </div>
   <div class="f-bar">
-    <button class="f-btn f-btn--primary" id="down-yes">👉 Yes! Upgrade my store for $47</button>
+    <button class="f-btn f-btn--primary" id="down-yes">Yes! Upgrade my store for $47</button>
     <button class="f-btn f-btn--link" id="down-no"><span class="f-md-only">No thanks, I’ll launch without the Pro Store</span><span class="f-xs-only">I’ll launch without the Pro Store</span></button>
   </div>
 </main>

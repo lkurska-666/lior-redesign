@@ -463,3 +463,5 @@ b, strong { font-weight: 600; }   /* inline emphasis inside Body = SemiBold */
 .f-consent { margin-top: 24px; }
 .f-xs-only { display: none; }
 @media (max-width: 767.98px) { .f-md-only { display: none; } .f-xs-only { display: inline; } }
+.f-price { flex-wrap: wrap; row-gap: 4px; }
+.f-price-label { flex-basis: 100%; }
